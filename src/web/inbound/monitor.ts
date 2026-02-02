@@ -243,6 +243,12 @@ export async function monitorWebInbox(options: {
       if (locationText) {
         body = [body, locationText].filter(Boolean).join("\n").trim();
       }
+
+      // CONFIGURATION: Only process DMs if they start with /bot
+      if (!group && (!body || !body.startsWith("/bot"))) {
+        logVerbose(`Ignored DM from ${from} without prefix '/bot'`);
+        continue;
+      }
       if (!body) {
         body = extractMediaPlaceholder(msg.message ?? undefined);
         if (!body) {
